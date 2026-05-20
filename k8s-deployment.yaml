@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: financial-calculator
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: financial-calculator
+  template:
+    metadata:
+      labels:
+        app: financial-calculator
+    spec:
+      containers:
+      - name: api
+        image: financial-calculator:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: financial-calculator-service
+spec:
+  selector:
+    app: financial-calculator
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
+  type: LoadBalancer
